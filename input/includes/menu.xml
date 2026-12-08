@@ -1,0 +1,16 @@
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="hah.html">在宅急症照護</a></li>
+  <li><a href="hah-mapping.html">欄位對照表</a></li>
+  <li><a href="2026-track4.html">聯測賽道說明</a></li>
+  <li class="dropdown">
+    <a href="artifacts.html">規範文件<b class="caret"></b></a>
+    <ul class="dropdown-menu">
+      <li><a href="logical-models.html">邏輯模型</a></li>
+      <li><a href="profiles-and-extensions.html">FHIR Profiles 及 Extensions</a></li>
+      <li><a href="terminologies.html">專門術語</a></li>
+    </ul>
+  </li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+</ul>

@@ -1,0 +1,21 @@
+id: tw.ltc.homecare
+canonical: http://ltc-ig.fhir.tw/homecare
+name: TaiwanHomeCareImplementationGuide
+title: 臺灣在宅醫療實作指引(TW HomeCare IG)
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: ci-build
+publisher:
+  name: 經濟部產業發展署
+  url: https://www.ida.gov.tw/
+
+dependencies:
+  tw.gov.mohw.twcore: 1.0.0
+  tw.iii.ltc: 2.0.0-ci
+
+parameters:
+  generate: example-narratives
+  generate-version: r4
+  version-comparison: none

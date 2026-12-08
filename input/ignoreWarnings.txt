@@ -1,0 +1,15 @@
+# Publisher 提示 IG 未設定語言資訊，此為預期行為。
+%Using en-US as the default narrative language%
+
+# 下列 5.3.0 Extension 由 FHIR R4／TW Core 繼承的 snapshot 帶入。
+The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.3.0 is deprecated with the note: 'Use additionalBinding extension or element instead'
+The extension http://hl7.org/fhir/StructureDefinition/regex|5.3.0 is deprecated with the note: 'This was deprecated in favor of using a constraint on the element using FHIRPath, since constraints allow for the provision of a human readable message associated with the regex'
+
+# 本 IG 仍在草稿階段（0.1.0），範例引用同版草稿術語。
+Reference to draft CodeSystem http://ltc-ig.fhir.tw/homecare/CodeSystem/hah-activity|0.1.0
+Reference to draft CodeSystem http://ltc-ig.fhir.tw/homecare/CodeSystem/hah-document|0.1.0
+Reference to draft CodeSystem http://ltc-ig.fhir.tw/homecare/CodeSystem/hah-outcome|0.1.0
+Reference to draft CodeSystem http://ltc-ig.fhir.tw/homecare/CodeSystem/hah-eligibility|0.1.0
+
+# Consent.policy.uri 是外部政策文件 URI，不是需要收進文件 Bundle 的 Resource Reference。
+Can't find 'https://example.org/policies/hah-care-consent' in the bundle (Bundle.entry[29].resource.policy[0].uri)
