@@ -13,7 +13,7 @@ publisher:
 
 dependencies:
   tw.gov.mohw.twcore: 1.0.0
-  tw.iii.ltc: 2.0.0-ci
+  tw.iii.ltc: current$dev
 
 parameters:
   generate: example-narratives

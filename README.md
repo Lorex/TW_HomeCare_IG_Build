@@ -4,8 +4,9 @@
 
 - **Package ID**: `tw.ltc.homecare`
 - **Canonical URL**: `http://ltc-ig.fhir.tw/homecare`
-- **相依套件**: `tw.gov.mohw.twcore#1.0.0`、`tw.iii.ltc#2.0.0-ci`
+- **相依套件**: `tw.gov.mohw.twcore#1.0.0`、`tw.iii.ltc#current$dev`
 - **發佈狀態**: CI-Build（不發佈至 `ig.fhir.tw`）
+- **CI Build**: [https://build.fhir.org/ig/Lorex/TW_HomeCare_IG_Build/](https://build.fhir.org/ig/Lorex/TW_HomeCare_IG_Build/)
 
 ## 編譯驗證
 
