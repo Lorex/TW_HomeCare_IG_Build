@@ -1,0 +1,18 @@
+// Cloudflare Workers（靜態資產）設定：把 IG 網站掛在 https://ig.fhir.tw/homecare/
+// 每個 IG 各自一個 Worker，以路徑 route 共用 ig.fhir.tw 這個網域，入口頁在 SitatechCo/ig-fhir-tw-root。
+{
+  "name": "ig-homecare",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    // 部署流程會把 output/ 複製到 .cloudflare/dist/homecare/，讓檔案路徑與網址路徑一致
+    "directory": "./.cloudflare/dist",
+    // 保留 IG 原本的 .html 網址，不做自動改寫，/homecare 與 /homecare/ 由 _redirects 導向首頁
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "ig.fhir.tw/homecare*", "zone_name": "fhir.tw" }
+  ]
+}

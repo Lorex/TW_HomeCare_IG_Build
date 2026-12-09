@@ -13,6 +13,7 @@
 | **目前版本 / 狀態** | `0.1.0` / `draft`（`releaseLabel: ci-build`） |
 | **FHIR 版本** | `4.0.1`（R4） |
 | **GitHub Repository** | `https://github.com/Lorex/TW_HomeCare_IG_Build`（使用 `main` branch） |
+| **正式發佈網址** | `https://ig.fhir.tw/homecare/` |
 | **CI-Build 網址** | `https://build.fhir.org/ig/Lorex/TW_HomeCare_IG_Build/` |
 | **QA 報告網址** | `https://build.fhir.org/ig/Lorex/TW_HomeCare_IG_Build/qa.html` |
 | **IG Template** | `fhir2.base.template#current`（依 HL7 2026-03 安全規範，不可退回 `fhir.base.template`） |
@@ -28,16 +29,20 @@
 
 ## 二、嚴格操作紅線（Guardrails）
 
-1. **禁止發佈至 `ig.fhir.tw`**：
-   - 所有更動僅限 CI-Build（`build.fhir.org`）。
-   - 本 repo **不可**建立 `docs/CNAME` 或執行正式發佈流程；`TWLongTermCare_IG_Build` 的 `docs/`、`docs/CNAME` 與 `main` branch 亦**不可**異動。
+1. **發佈方式（2026-12-09 起變更）**：
+   - 本 IG 正式發佈於 `https://ig.fhir.tw/homecare/`，由 Cloudflare Worker `ig-homecare`（靜態資產，route `ig.fhir.tw/homecare*`）提供，設定在 `wrangler.jsonc`。此 repo 有 Wrangler 設定，Cloudflare 操作一律用 Wrangler。
+   - `.github/workflows/deploy.yml` 在 push 到 `main` 或手動觸發時建置 IG 並部署，QA 有 Error 或 Broken Link 時不發佈。push 到 `main` 等同更新線上網站。
+   - 本 repo 仍**不可**建立 `docs/CNAME` 或使用 GitHub Pages。`TWLongTermCare_IG_Build` 的 `docs/`、`docs/CNAME` 與 `main` branch 亦**不可**異動。
+   - `ig.fhir.tw` 入口頁與其他 IG 的路由在 `SitatechCo/ig-fhir-tw-root`。
 2. **上游 `TWLongTermCare_IG_Build` 的分支與隱私權限規則**：
    - 涉及 `TWLongTermCare_IG_Build` 的任何調整**僅限 `dev` branch**。
    - `TWLongTermCare_IG_Build` 平時維持 **`PRIVATE`**。因 HL7 `build.fhir.org` 僅能建置 Public repo，若日後需要更新 `tw.iii.ltc` 的 `branches/dev` CI-Build，必須：
      1. 暫時切換為 `PUBLIC` 並觸發建置；
      2. 確認 `branches/dev/package.tgz` 更新完成後，**立即改回 `PRIVATE`** 並驗證 `isPrivate: true`。
 3. **XML / 術語驗證規定**：
-   - `input/includes/menu.xml` 須維持合法單一根元素 `<ul>...</ul>`，樣式請寫在 `input/includes/assets/css/ig.css`（`fhir2.base.template` 會執行嚴格 XSLT XML 檢查）。
+   - `input/includes/menu.xml` 須維持合法單一根元素 `<ul>...</ul>`，樣式請寫在 `input/images/assets/css/ig.css`，並由 `input/includes/fragment-css.html` 載入（`fhir2.base.template` 會執行嚴格 XSLT XML 檢查，且不再套用 `_append.fragment-css.html`）。
+   - `ig.css` 同時負責還原 TW LTC IG v1.1.0 的 theme（藍色 navbar、連結色等）與選單 hover 展開，兩個 repo 須保持同一份內容。
+   - 選單下拉項目不可使用 `href="#"`，`sushi-config.yaml` 的 `old-artifacts: true` 用於維持舊版規範文件清單版面。
    - IG Publisher 完整建置須使用 `https://tx.fhir.org`，不可略過術語驗證。
 
 ---

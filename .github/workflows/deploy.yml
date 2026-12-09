@@ -1,0 +1,95 @@
+# 建置 IG 並部署到 Cloudflare Workers（靜態資產）：https://ig.fhir.tw/homecare/
+# push 到 main 或在 Actions 頁面手動觸發時執行。
+# 需要兩個 repo secret：
+#   CLOUDFLARE_API_TOKEN  — 具備 Workers Scripts 編輯與 fhir.tw 的 Workers Routes 編輯權限的 API token
+#   CLOUDFLARE_ACCOUNT_ID — Cloudflare 帳號 ID
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 同時只跑一個部署，避免較舊的 commit 晚到而蓋掉較新的版本
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_PATH: homecare
+  PUBLISHER_VERSION: "3.0.9"
+
+jobs:
+  deploy:
+    name: Build IG and deploy to Cloudflare Workers
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install SUSHI and Jekyll
+        run: |
+          set -euo pipefail
+          npm install --global fsh-sushi
+          gem install --user-install jekyll
+          echo "$(ruby -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
+
+      - name: Download IG Publisher
+        run: |
+          set -euo pipefail
+          mkdir -p input-cache
+          curl --fail --location --silent --show-error \
+            --output input-cache/publisher.jar \
+            "https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar"
+
+      - name: Build IG
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_21_X64}"
+          "${JAVA_HOME}/bin/java" -Xmx6g -jar input-cache/publisher.jar -ig . -tx https://tx.fhir.org
+          test -f output/index.html
+          test -f output/qa.html
+          sed -n 3p output/qa.txt
+          # QA 有 Error 或 Broken Link 就不發佈
+          grep -q '^err = 0, .*broken links = 0$' output/qa.txt
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          dist=".cloudflare/dist"
+          rm -rf "$dist"
+          mkdir -p "$dist/$SITE_PATH"
+          cp -R output/. "$dist/$SITE_PATH/"
+          # 建置過程的中介檔與超過 Cloudflare Workers 25 MiB 上限的 full-ig.zip 不直接上傳
+          rm -f "$dist/$SITE_PATH"/*.db "$dist/$SITE_PATH/full-ig.zip"
+          {
+            echo "/$SITE_PATH /$SITE_PATH/index.html 302"
+            echo "/$SITE_PATH/ /$SITE_PATH/index.html 302"
+            echo "/$SITE_PATH/full-ig.zip https://build.fhir.org/ig/${GITHUB_REPOSITORY}/full-ig.zip 302"
+          } > "$dist/_redirects"
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.86.0"
+          command: deploy
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          check() {
+            local path="$1" expected="$2" actual
+            actual=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H 'Sec-Fetch-Mode: navigate' "https://ig.fhir.tw${path}")
+            echo "${path} -> ${actual} (expected ${expected})"
+            [ "${actual}" = "${expected}" ]
+          }
+          check "/$SITE_PATH/" 302
+          check "/$SITE_PATH/index.html" 200
+          check "/$SITE_PATH/en/index.html" 200
+          check "/$SITE_PATH/en/artifacts.html" 200
+          check "/$SITE_PATH/package.tgz" 200

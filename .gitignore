@@ -19,3 +19,8 @@ full-ig.zip
 
 # IG Publisher 自 narrative 彙整產生的 Requirements 資源（建置產物）
 /Requirements-fromNarrative.json
+
+# Cloudflare 部署暫存
+/.cloudflare
+.wrangler/
+node_modules
