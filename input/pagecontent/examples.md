@@ -7,3 +7,5 @@
 - [未給藥狀態範例（MedicationAdministration）](MedicationAdministration-hah-medication-not-done.html)
 - [收案評估問卷回覆（QuestionnaireResponse）](QuestionnaireResponse-hah-assessment.html)
 - 更多完整範例請參閱[在宅急症照護主題](hah.html)與[規範文件](artifacts.html)。
+
+範例檔之壓縮下載請參閱[結構定義與範例檔下載](downloads.html)。

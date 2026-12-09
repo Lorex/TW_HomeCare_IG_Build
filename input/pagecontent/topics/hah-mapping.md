@@ -1,4 +1,42 @@
-本頁為在宅急症的專用來源欄位與 FHIR 對照表。
+本頁以[在宅急症照護資料集邏輯模型（HAHCareDataset）](StructureDefinition-HAHCareDataset.html)為主，說明各資料元素對照之 Profile 與 FHIR 欄位。
+
+### 邏輯模型與 Profiles 對照圖
+
+下圖呈現邏輯模型 21 個資料群組與其對應之 Profiles。
+
+<pre class="mermaid">
+flowchart LR
+    LM[HAHCareDataset 在宅急症照護資料集]
+    LM --> C0[收案與行政]
+    C0 --> G_patient[patient 個案] --> P_patient([HAHPatient])
+    C0 --> G_intake[intake 收案評估] --> P_intake([HAHAssessmentResponse])
+    C0 --> G_episode[episode 收案療程] --> P_episode([HAHEpisodeOfCare])
+    C0 --> G_encounter[encounter 整段照護與訪視] --> P_encounter([HAHEncounter])
+    C0 --> G_team[team 團隊成員] --> P_team([HAHCareTeam])
+    C0 --> G_consent[consent 照護同意] --> P_consent([HAHConsent])
+    LM --> C1[評估與監測]
+    C1 --> G_problem[problem 診斷與照護問題] --> P_problem([HAHCondition])
+    C1 --> G_assessment[assessment 臨床評估] --> P_assessment([HAHClinicalImpression])
+    C1 --> G_observation[observation 生命徵象與檢驗] --> P_observation([LTCObservationVitalSigns、HAHObservationLab])
+    C1 --> G_report[report 檢驗報告] --> P_report([HAHDiagnosticReport])
+    C1 --> G_allergy[allergy 過敏資訊] --> P_allergy([HAHAllergyIntolerance])
+    LM --> C2[照護計畫與執行]
+    C2 --> G_plan[plan 照護計畫] --> P_plan([HAHCarePlan])
+    C2 --> G_goal[goal 照護目標] --> P_goal([HAHGoal])
+    C2 --> G_request[request 服務請求] --> P_request([HAHServiceRequest])
+    C2 --> G_task[task 照護工作] --> P_task([HAHVisitTask])
+    C2 --> G_procedure[procedure 已執行處置] --> P_procedure([HAHProcedure])
+    C2 --> G_medicationOrder[medicationOrder 給藥處方] --> P_medicationOrder([HAHMedicationRequest])
+    C2 --> G_administration[administration 實際給藥] --> P_administration([HAHMedicationAdministration])
+    LM --> C3[溝通與文件]
+    C3 --> G_communication[communication 照會與交班] --> P_communication([HAHCommunication])
+    C3 --> G_attachment[attachment 照護附件] --> P_attachment([HAHDocumentReference])
+    C3 --> G_summary[summary 結案與轉銜摘要] --> P_summary([HAHCompositionSummary、HAHBundleSummary])
+</pre>
+
+### 欄位對照表
+
+下表列出 150 個資料元素之來源欄位與 FHIR 對照。
 
 | 模型欄位 | 基數 | 型態 | 內容 | FHIR 對應 | 來源與差異 |
 |---|---|---|---|---|---|

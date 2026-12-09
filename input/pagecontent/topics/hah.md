@@ -1,6 +1,6 @@
 本主題說明在宅急症照護（Hospital at Home，簡稱 HaH）的資料交換架構。內容涵蓋收案評估、正式收案、訪視、生理量測、檢驗、給藥處置與結案轉銜。本主題採用 FHIR R4 與 TW Core 標準規範。
 
-## 資料集與照護流程
+### 資料集與照護流程
 
 [在宅急症 Logical Model](StructureDefinition-HAHCareDataset.html) 定義 150 個核心資料元素。[欄位對照表](hah-mapping.html) 說明來源系統、FHIR 欄位與結構定義。
 
@@ -21,7 +21,7 @@
 
 實地訪視使用代碼 `HH`。視訊與電話評估使用代碼 `VR`。訪視型態透過 ExtHAHVisitMode 擴充標記。整段照護使用住院代碼 `IMP`，照護地點記錄個案自宅。
 
-## 繼承關係
+### 繼承關係
 
 在宅急症資源設計優先沿用長照與 TW Core 現有結構，延伸急症照護所需之關聯。
 
@@ -38,7 +38,7 @@
 | 臨床評估、量測設備、同意書、文件封裝 | 繼承 FHIR R4 標準資源 | 整合急症療程關聯與相關臨床資料需求。 |
 {: .grid .rwd-table}
 
-## Profiles
+### Profiles
 
 本主題共定義 25 個專屬 Profile，支援在宅急症全流程資料交換。
 
@@ -64,14 +64,14 @@
 | [在宅急症－給藥與輸注](StructureDefinition-HAHMedicationAdministration.html) | `MedicationAdministration` | 實際給藥執行紀錄。記錄單次給藥時間點或持續靜脈輸注期間與速率。 |
 | [在宅急症－過敏資訊](StructureDefinition-HAHAllergyIntolerance.html) | `AllergyIntolerance-twcore` | 藥物與環境過敏紀錄。記錄過敏原、臨床確認狀態與過敏反應表現。 |
 | [在宅急症－量測設備](StructureDefinition-HAHDevice.html) | `Device` | 居家醫療監測設備。記錄設備識別碼、型號與唯一識別碼 UDI。 |
-| [在宅急症－照會與交班](StructureDefinition-HAHCommunication.html) | `LTCCommunicationServiceA` | 團隊溝通紀錄。交換專科照會回覆、班次交班紀錄與個案衛教內容。 |
+| [在宅急症－照會與交班](StructureDefinition-HAHCommunication.html) | `LTCCommunicationBase` | 團隊溝通紀錄。交換專科照會回覆、班次交班紀錄與個案衛教內容。 |
 | [在宅急症－照護附件](StructureDefinition-HAHDocumentReference.html) | `DocumentReference-twcore` | 臨床文件與多媒體附件。記錄傷口照片、同意書掃描檔與外部報告索引。 |
 | [在宅急症－照護同意](StructureDefinition-HAHConsent.html) | `Consent` | 在宅急症照護同意書。記錄同意狀態、簽署範圍、生效時間與簽署人員。 |
 | [在宅急症－結案與轉銜摘要](StructureDefinition-HAHCompositionSummary.html) | `LTCCompositionBase` | 結案與轉銜臨床文件架構。提供結構化章節與易讀文字摘要。 |
 | [在宅急症－摘要文件 Bundle](StructureDefinition-HAHBundleSummary.html) | `Bundle` | 結案與轉銜文件包裹。首筆為 Composition，封裝完整病歷文件資源。 |
 {: .grid .rwd-table}
 
-## 術語與 Extension
+### 術語與 Extension
 
 本主題使用之標準代碼包含 LOINC、SNOMED CT、ICD-10-CM 與 UCUM。為滿足在宅急症流程，另定義本地代碼系統與擴充元件。
 
@@ -102,7 +102,7 @@
 | [在宅急症－訪視方式](StructureDefinition-ExtHAHVisitMode.html) | 擴充記錄 Encounter 之訪視實施型態。 |
 {: .grid .rwd-table}
 
-## 文件與範例
+### 文件與範例
 
 結案與轉銜文件透過 HAHCompositionSummary 彙整療程歷程、臨床問題、過敏記錄、用藥處方、檢驗結果、照護措施與後續追蹤等七大章節。每個章節皆包含易讀之臨床文字摘要。
 
