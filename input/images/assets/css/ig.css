@@ -1,0 +1,95 @@
+/*
+ * TW LTC 系列 IG 共用 theme。
+ * fhir2.base.template 移除了 cqf.css 並調整多項預設色，此處還原為
+ * TW LTC IG v1.1.0（fhir.base.template）發佈時的外觀。
+ */
+
+/* 原 cqf.css 提供的 navbar / footer 配色 */
+:root {
+  --navbar-bg-color: #105EAB;
+  --footer-bg-color: #505050;
+  --footer-container-bg-color: #105EAB;
+  --btn-hover-color: #014384;
+  --btn-active-color: #014384;
+  --btn-text-color: #e6e6e6;
+  --stripe-bg-color: #999999;
+  --stu-note-background-color: #fff2ff;
+  --stu-note-border-left-color: #ffa0ff;
+}
+
+/* 原 fhir.base.template project.css 的預設值 */
+:root {
+  --link-color: #428bca;
+  --link-hover-color: #2a6496;
+  --publish-box-bg-color: yellow;
+  --toc-box-bg-color: #ffeb7e;
+}
+
+/* 原 bootstrap-fhir.css 的內文字色 */
+body,
+pre {
+  color: #333333;
+}
+
+/* 原 cqf.css 的 STU Note 與範例區塊樣式 */
+.note-to-balloters,
+.stu-note {
+  margin: 5px;
+  padding: 10px;
+  border-left-style: solid;
+}
+.stu-note::before {
+  white-space: pre;
+  content: "STU Note\A ";
+  background-color: yellow;
+  color: red;
+  font-weight: bold;
+}
+pre.json,
+pre.xml,
+pre.rdf {
+  width: 100%;
+  overflow: scroll;
+}
+
+/* 選單：滑鼠移入即展開，支援第二層子選單 */
+.dropdown:hover > .dropdown-menu,
+.dropdown:focus-within > .dropdown-menu {
+  display: block;
+}
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu > .dropdown-menu {
+  display: none;
+  top: 0;
+  left: 100%;
+  margin-top: 0;
+}
+.dropdown-submenu:hover > .dropdown-menu,
+.dropdown-submenu:focus-within > .dropdown-menu {
+  display: block;
+}
+
+@media only screen and (max-width: 767px) {
+  .dropdown-submenu > .dropdown-menu {
+    position: static;
+    float: none;
+    margin-left: 15px;
+  }
+}
+
+/* 寬表格在窄螢幕改為橫向捲動 */
+@media only screen and (max-width: 992px) {
+  table.colsi,
+  table.rwd-table {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  p,
+  a {
+    word-break: break-all;
+  }
+}

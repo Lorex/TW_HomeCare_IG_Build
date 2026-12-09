@@ -13,9 +13,12 @@ publisher:
 
 dependencies:
   tw.gov.mohw.twcore: 1.0.0
-  tw.iii.ltc: current$dev
+  tw.iii.ltc:
+    version: current$dev
+    uri: http://ltc-ig.fhir.tw/ImplementationGuide/tw.iii.ltc
 
 parameters:
   generate: example-narratives
   generate-version: r4
   version-comparison: none
+  old-artifacts: true
