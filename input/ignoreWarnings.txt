@@ -1,3 +1,5 @@
+== Suppressed Messages ==
+
 # Publisher 提示 IG 未設定語言資訊，此為預期行為。
 %Using en-US as the default narrative language%
 
